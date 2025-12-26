@@ -1,0 +1,78 @@
+﻿@model StudentMgmtSystem.Models.Student
+
+@{
+    ViewData["Title"] = "Student Transcript";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">Academic Transcript</h1>
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model?.StudentId" class="btn btn-warning shadow-sm">Edit Profile</a>
+            <a asp-action="Index" class="btn btn-secondary shadow-sm">Back to List</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body text-center">
+                    <div class="display-1 text-primary mb-3">👤</div>
+                    <h3 class="fw-bold">@Model.FirstName @Model.LastName</h3>
+                    <p class="text-muted">@Model.Email</p>
+                    <hr />
+                    <p class="small text-uppercase mb-0">Member Since</p>
+                    <p class="fw-bold">@(Model.EnrollmentDate.HasValue? Model.EnrollmentDate.Value.ToShortDateString() : "N/A")</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold text-primary">Enrolled Courses & Grades</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-4">Course Name</th>
+                                <th>Credits</th>
+                                <th class="text-center">Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Enrollments != null && Model.Enrollments.Any())
+                            {
+                                foreach (var item in Model.Enrollments)
+                                {
+                                    <tr>
+                                        <td class="ps-4 fw-semibold">@item.Course.CourseName</td>
+                                        <td>@item.Course.Credits</td>
+                                        <td class="text-center">
+                                            <span class="badge @(item.Grade == "A" ? "bg-success" : "bg-primary") px-3 py-2">
+                                                @item.Grade
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center py-4 text-muted">
+                                        No courses enrolled yet.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card-footer bg-white text-end py-3">
+                    <strong class="text-dark">Total Credits Earned: </strong>
+                    <span class="fs-5 fw-bold text-success">@Model.Enrollments?.Sum(e => e.Course.Credits)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

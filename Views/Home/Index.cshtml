@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center py-5 bg-light rounded-3 mb-4">
+    <h1 class="display-4 fw-bold">Student Management System</h1>
+    <p class="lead">Efficiently manage students, courses, and academic enrollments.</p>
+</div>
+
+<div class="row text-center mt-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-primary">
+            <div class="card-body">
+                <h3 class="card-title text-primary">Students</h3>
+                <p class="card-text text-muted">Register new students and search the directory.</p>
+                <a asp-controller="Students" asp-action="Index" class="btn btn-primary">Manage Students</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-success">
+            <div class="card-body">
+                <h3 class="card-title text-success">Courses</h3>
+                <p class="card-text text-muted">Define academic programs and view rosters.</p>
+                <a asp-controller="Courses" asp-action="Index" class="btn btn-success">Manage Courses</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-info">
+            <div class="card-body">
+                <h3 class="card-title text-info">Enrollments</h3>
+                <p class="card-text text-muted">Assign students to courses and record grades.</p>
+                <a asp-controller="Enrollments" asp-action="Index" class="btn btn-info">View Enrollments</a>
+            </div>
+        </div>
+    </div>
+</div>
